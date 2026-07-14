@@ -198,66 +198,110 @@ footer {
 }
 
 /* RESPONSIVE */
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+@media (max-width:768px){
+
+    header{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 20px;
+        position:relative;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        flex:1;
+    }
+
+    .menu-toggle{
+        display:block;
+        margin-left:auto;
+        font-size:30px;
+        cursor:pointer;
+        color:#8b1e3f;
+    }
+
+    nav{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#fff;
+        flex-direction:column;
+        box-shadow:0 10px 20px rgba(0,0,0,.1);
+    }
+
+    nav.active{
+        display:flex;
     }
 }
+/* ================= HAMBURGER ================= */
 
-.event-card {
-    width: 360px;
-    margin: 0 auto;
-    text-align: center;
+.menu-toggle{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    color:#8b1e3f;
 }
 
+@media(max-width:768px){
 
-.doctors-section {
-  text-align: center;
-  padding: 60px 20px;
-}
+    header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:15px 20px;
+        position:relative;
+    }
 
-.doctor-container {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
-}
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
 
-.doctor-card {
-  background: #ffffff;
-  width: 300px;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-  transition: 0.3s ease;
-}
+    .logo img{
+        width:60px;
+    }
 
-.doctor-card:hover {
-  transform: translateY(-8px);
-}
+    .logo h1{
+        font-size:18px;
+    }
 
+    .logo p{
+        font-size:12px;
+    }
 
-.specialization {
-  color: #8c2f39;
-  font-weight: 600;
-  margin: 5px 0;
-}
+    .menu-toggle{
+        display:block;
+    }
 
-.description {
-  font-size: 14px;
-  color: #555;
-  margin: 10px 0 15px;
-}
+    nav{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:#fff;
+        flex-direction:column;
+        align-items:center;
+        box-shadow:0 10px 20px rgba(0,0,0,.1);
+        z-index:1000;
+    }
 
-.doctor-img {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 15px;
-  border: 4px solid #f5d5db;   /* soft pink border */
-  padding: 4px;
-  background: white;
+    nav.active{
+        display:flex;
+    }
+
+    nav a{
+        width:100%;
+        text-align:center;
+        padding:15px;
+        margin:0;
+        border-bottom:1px solid #eee;
+    }
 }

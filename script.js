@@ -1,22 +1,16 @@
-const container = document.getElementById("videoContainer");
-const videos = JSON.parse(localStorage.getItem("videos")) || [];
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
 
-videos.forEach(v => {
-    container.innerHTML += `
-        <div class="event-card">
-            <h4>${v.title}</h4>
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
 
-            <a 
-              href="https://www.youtube.com/watch?v=${v.id}" 
-              target="_blank" 
-              class="video-box"
-            >
-                <img 
-                  src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" 
-                  alt="Video Thumbnail"
-                >
-                <div class="play-btn">▶</div>
-            </a>
-        </div>
-    `;
+    const icon = menuToggle.querySelector("i");
+
+    if (navMenu.classList.contains("active")) {
+        icon.classList.remove("fa-bars");
+        icon.classList.add("fa-times");
+    } else {
+        icon.classList.remove("fa-times");
+        icon.classList.add("fa-bars");
+    }
 });
